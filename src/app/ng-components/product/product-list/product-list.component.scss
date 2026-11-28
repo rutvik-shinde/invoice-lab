@@ -1,0 +1,28 @@
+.search {
+  width: 320px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.viewport {
+  height: 520px;
+  border: 1px solid #ddd;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 140px 120px;
+  height: 40px;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.header {
+  font-weight: 600;
+  background: #f7f7f7;
+}
+
+.num {
+  text-align: right;
+}

@@ -1,0 +1,26 @@
+<h2>{{ 'product.title' | transloco }}</h2>
+
+<input class="search" type="search" [formControl]="search" [placeholder]="'product.search' | transloco" />
+
+@if (vm$ | async; as vm) {
+  <p class="muted">{{ 'product.count' | transloco: { count: vm.filtered.length, total: vm.total } }}</p>
+
+  @if (vm.filtered.length === 0) {
+    <p>{{ 'product.empty' | transloco }}</p>
+  }
+
+  <div class="row header">
+    <span class="name">{{ 'product.name' | transloco }}</span>
+    <span>{{ 'product.sku' | transloco }}</span>
+    <span class="num">{{ 'product.price' | transloco }}</span>
+  </div>
+  <cdk-virtual-scroll-viewport itemSize="40" class="viewport">
+    <div *cdkVirtualFor="let p of vm.filtered; trackBy: trackById" class="row">
+      <span class="name">{{ p.name }}</span>
+      <span>{{ p.sku }}</span>
+      <span class="num">{{ p.price | number: '1.2-2' }}</span>
+    </div>
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <p>{{ 'common.loading' | transloco }}</p>
+}

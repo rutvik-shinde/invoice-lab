@@ -1,0 +1,45 @@
+<p *ngIf="!invoice">{{ 'common.loading' | transloco }}</p>
+
+<div *ngIf="invoice">
+  <h2>{{ invoice.number }}</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'invoice.item' | transloco }}</th>
+        <th class="num">{{ 'invoice.qty' | transloco }}</th>
+        <th class="num">{{ 'product.price' | transloco }}</th>
+        <th class="num">{{ 'invoice.line_total' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of invoice.items">
+        <td>{{ productName(item.productId) }}</td>
+        <td class="num"><input type="number" min="0" [(ngModel)]="item.quantity" /></td>
+        <td class="num">{{ item.price | number: '1.2-2' }}</td>
+        <td class="num">{{ totals.lineTotal(item) | number: '1.2-2' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <label class="field">
+    {{ 'invoice.discount' | transloco }}
+    <input type="number" min="0" max="100" [(ngModel)]="invoice.discountPercent" />
+  </label>
+
+  <dl class="summary">
+    <dt>{{ 'invoice.subtotal' | transloco }}</dt>
+    <dd>{{ totals.subtotal(invoice) | number: '1.2-2' }}</dd>
+    <dt>{{ 'invoice.discount_amount' | transloco }}</dt>
+    <dd>{{ totals.discountAmount(invoice) | number: '1.2-2' }}</dd>
+    <dt>{{ 'invoice.tax' | transloco }}</dt>
+    <dd>{{ totals.tax(invoice) | number: '1.2-2' }}</dd>
+    <dt>{{ 'invoice.total' | transloco }}</dt>
+    <dd class="total">{{ totals.total(invoice) | number: '1.2-2' }}</dd>
+  </dl>
+
+  <div class="actions">
+    <button type="button" (click)="save()">{{ 'invoice.save' | transloco }}</button>
+    <button type="button" (click)="cancel()">{{ 'invoice.cancel' | transloco }}</button>
+  </div>
+</div>

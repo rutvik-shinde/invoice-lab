@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "products": "उत्पाद",
+    "clients": "ग्राहक",
+    "invoices": "चालान"
+  },
+  "common": {
+    "loading": "लोड हो रहा है..."
+  },
+  "product": {
+    "title": "उत्पाद",
+    "search": "नाम से खोजें",
+    "empty": "कोई उत्पाद नहीं मिला",
+    "count": "{{total}} में से {{count}} उत्पाद",
+    "name": "नाम",
+    "sku": "SKU",
+    "price": "मूल्य"
+  },
+  "client": {
+    "title": "ग्राहक",
+    "name": "नाम",
+    "email": "ईमेल",
+    "city": "शहर"
+  },
+  "invoice": {
+    "title": "चालान",
+    "number": "क्रमांक",
+    "client": "ग्राहक",
+    "date": "तारीख",
+    "total": "कुल",
+    "status": "स्थिति",
+    "status_paid": "भुगतान हो गया",
+    "status_partly_paid": "आंशिक भुगतान",
+    "status_unpaid": "बकाया",
+    "item": "वस्तु",
+    "qty": "मात्रा",
+    "line_total": "पंक्ति योग",
+    "discount": "छूट %",
+    "discount_amount": "छूट",
+    "subtotal": "उप-योग",
+    "tax": "कर",
+    "save": "सहेजें",
+    "cancel": "रद्द करें"
+  }
+}

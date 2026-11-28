@@ -1,0 +1,23 @@
+<h2>{{ 'client.title' | transloco }}</h2>
+
+<p *ngIf="loading">{{ 'common.loading' | transloco }}</p>
+
+<div *ngIf="!loading">
+  <p class="muted">Total clients: {{ clients.length }}</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'client.name' | transloco }}</th>
+        <th>{{ 'client.email' | transloco }}</th>
+        <th>{{ 'client.city' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.name }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.city }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "products": "Products",
+    "clients": "Clients",
+    "invoices": "Invoices"
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "product": {
+    "title": "Products",
+    "search": "Search by name",
+    "empty": "No products found",
+    "count": "Showing {{count}} of {{total}} products",
+    "name": "Name",
+    "sku": "SKU",
+    "price": "Price"
+  },
+  "client": {
+    "title": "Clients",
+    "name": "Name",
+    "email": "Email",
+    "city": "City"
+  },
+  "invoice": {
+    "title": "Invoices",
+    "number": "Number",
+    "client": "Client",
+    "date": "Date",
+    "total": "Total",
+    "status": "Status",
+    "status_paid": "Paid",
+    "status_partly_paid": "Partly paid",
+    "status_unpaid": "Unpaid",
+    "item": "Item",
+    "qty": "Qty",
+    "line_total": "Line total",
+    "discount": "Discount %",
+    "discount_amount": "Discount",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}

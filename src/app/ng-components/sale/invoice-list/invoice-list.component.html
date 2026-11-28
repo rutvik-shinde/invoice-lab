@@ -1,0 +1,24 @@
+<h2>{{ 'invoice.title' | transloco }}</h2>
+
+<p *ngIf="loading">{{ 'common.loading' | transloco }}</p>
+
+<table class="table" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>{{ 'invoice.number' | transloco }}</th>
+      <th>{{ 'invoice.client' | transloco }}</th>
+      <th>{{ 'invoice.date' | transloco }}</th>
+      <th class="num">{{ 'invoice.total' | transloco }}</th>
+      <th>{{ 'invoice.status' | transloco }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let invoice of invoices">
+      <td><a [routerLink]="['/invoices', invoice.id]">{{ invoice.number }}</a></td>
+      <td>{{ getClientName(invoice.clientId) }}</td>
+      <td>{{ invoice.date }}</td>
+      <td class="num">{{ totals.total(invoice) | number: '1.2-2' }}</td>
+      <td>{{ 'invoice.status_' + getStatus(invoice) | transloco }}</td>
+    </tr>
+  </tbody>
+</table>

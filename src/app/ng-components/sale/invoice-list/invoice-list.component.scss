@@ -1,0 +1,19 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table th {
+  background: #f7f7f7;
+}
+
+.table .num {
+  text-align: right;
+}
