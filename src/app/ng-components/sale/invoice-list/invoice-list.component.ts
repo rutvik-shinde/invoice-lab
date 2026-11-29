@@ -1,47 +1,54 @@
-import { DecimalPipe, NgFor, NgIf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { AsyncPipe, DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { forkJoin } from 'rxjs';
+import { combineLatest, map } from 'rxjs';
 
-import { Client, Invoice, InvoiceStatus } from '../../../ng-base/src/models/models';
+import { Invoice, InvoiceStatus } from '../../../ng-base/src/models/models';
 import { ClientService, InvoiceService } from '../../../ng-base/src/services/data.services';
 import { InvoiceTotalsService } from '../../../ng-base/src/services/invoice-totals.service';
+
+interface InvoiceRow {
+  id: number;
+  number: string;
+  clientName: string;
+  date: string;
+  total: number;
+  status: InvoiceStatus;
+}
 
 @Component({
   selector: 'app-invoice-list',
   standalone: true,
-  imports: [NgFor, NgIf, DecimalPipe, RouterLink, TranslocoPipe],
+  imports: [AsyncPipe, DecimalPipe, RouterLink, ScrollingModule, TranslocoPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoice-list.component.html',
   styleUrl: './invoice-list.component.scss',
 })
-export class InvoiceListComponent implements OnInit {
-  invoices: Invoice[] = [];
-  clients: Client[] = [];
-  loading = true;
+export class InvoiceListComponent {
+  private invoiceService = inject(InvoiceService);
+  private clientService = inject(ClientService);
+  private totals = inject(InvoiceTotalsService);
 
-  constructor(
-    private invoiceService: InvoiceService,
-    private clientService: ClientService,
-    public totals: InvoiceTotalsService,
-  ) {}
+  readonly vm$ = combineLatest([this.invoiceService.getAll(), this.clientService.getAll()]).pipe(
+    map(([invoices, clients]) => {
+      const clientNames = new Map(clients.map((c) => [c.id, c.name]));
+      return { rows: invoices.map((invoice) => this.toRow(invoice, clientNames)) };
+    }),
+  );
 
-  ngOnInit(): void {
-    forkJoin([this.invoiceService.getAll(), this.clientService.getAll()]).subscribe(([invoices, clients]) => {
-      this.invoices = invoices;
-      this.clients = clients;
-      this.loading = false;
-    });
-  }
+  trackById = (_: number, row: { id: number }) => row.id;
 
-  getClientName(clientId: number): string {
-    return this.clients.find((c) => c.id === clientId)?.name ?? '-';
-  }
-
-  getStatus(invoice: Invoice): InvoiceStatus {
+  private toRow(invoice: Invoice, clientNames: Map<number, string>): InvoiceRow {
     const total = this.totals.total(invoice);
-    if (invoice.paid >= total) return 'paid';
-    if (invoice.paid > 0) return 'partly_paid';
-    return 'unpaid';
+    return {
+      id: invoice.id,
+      number: invoice.number,
+      clientName: clientNames.get(invoice.clientId) ?? '-',
+      date: invoice.date,
+      total,
+      status: invoice.paid >= total ? 'paid' : invoice.paid > 0 ? 'partly_paid' : 'unpaid',
+    };
   }
 }
