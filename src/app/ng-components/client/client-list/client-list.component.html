@@ -1,9 +1,20 @@
 <h2>{{ 'client.title' | transloco }}</h2>
 
-<p *ngIf="loading">{{ 'common.loading' | transloco }}</p>
+<input
+  class="search"
+  type="search"
+  [formControl]="search"
+  [placeholder]="'client.search' | transloco"
+  [attr.aria-label]="'client.search' | transloco"
+/>
 
-<div *ngIf="!loading">
-  <p class="muted">Total clients: {{ clients.length }}</p>
+@if (vm$ | async; as vm) {
+  <p class="muted">{{ 'client.count' | transloco: { count: vm.filtered.length, total: vm.total } }}</p>
+
+  @if (vm.filtered.length === 0) {
+    <p>{{ 'client.empty' | transloco }}</p>
+  }
+
   <table class="table">
     <thead>
       <tr>
@@ -13,11 +24,15 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let client of clients">
-        <td>{{ client.name }}</td>
-        <td>{{ client.email }}</td>
-        <td>{{ client.city }}</td>
-      </tr>
+      @for (client of vm.filtered; track client.id) {
+        <tr>
+          <td>{{ client.name }}</td>
+          <td>{{ client.email }}</td>
+          <td>{{ client.city }}</td>
+        </tr>
+      }
     </tbody>
   </table>
-</div>
+} @else {
+  <p>{{ 'common.loading' | transloco }}</p>
+}

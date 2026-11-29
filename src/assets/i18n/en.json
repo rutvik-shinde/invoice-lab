@@ -18,6 +18,9 @@
   },
   "client": {
     "title": "Clients",
+    "search": "Search by name",
+    "empty": "No clients found",
+    "count": "Showing {{count}} of {{total}} clients",
     "name": "Name",
     "email": "Email",
     "city": "City"

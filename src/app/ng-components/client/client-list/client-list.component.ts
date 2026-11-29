@@ -1,27 +1,35 @@
-import { NgFor, NgIf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { combineLatest, debounceTime, distinctUntilChanged, map, startWith } from 'rxjs';
 
-import { Client } from '../../../ng-base/src/models/models';
 import { ClientService } from '../../../ng-base/src/services/data.services';
 
 @Component({
   selector: 'app-client-list',
   standalone: true,
-  imports: [NgFor, NgIf, TranslocoPipe],
+  imports: [AsyncPipe, ReactiveFormsModule, TranslocoPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './client-list.component.html',
   styleUrl: './client-list.component.scss',
 })
-export class ClientListComponent implements OnInit {
-  clients: Client[] = [];
-  loading = true;
+export class ClientListComponent {
+  private clientService = inject(ClientService);
 
-  constructor(private clientService: ClientService) {}
+  readonly search = new FormControl('', { nonNullable: true });
 
-  ngOnInit(): void {
-    this.clientService.getAll().subscribe((clients) => {
-      this.clients = clients;
-      this.loading = false;
-    });
-  }
+  private readonly searchTerm$ = this.search.valueChanges.pipe(
+    debounceTime(300),
+    startWith(''),
+    map((text) => text.trim().toLowerCase()),
+    distinctUntilChanged(),
+  );
+
+  readonly vm$ = combineLatest([this.clientService.getAll(), this.searchTerm$]).pipe(
+    map(([clients, term]) => ({
+      filtered: term ? clients.filter((c) => c.name.toLowerCase().includes(term)) : clients,
+      total: clients.length,
+    })),
+  );
 }
